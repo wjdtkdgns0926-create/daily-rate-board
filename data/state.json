@@ -8,7 +8,7 @@
       "normalized_value": 1319.85,
       "unit": "KRW/USD",
       "first_fetched_at": "2026-12-07T07:45:32.003Z",
-      "last_fetched_at": "2026-12-07T07:45:32.003Z",
+      "last_fetched_at": "2026-12-07T07:55:13.611Z",
       "reading": {
         "signal_id": "usd-krw",
         "normalized_value": 1319.85,
@@ -16,7 +16,7 @@
         "source_name": "Frankfurter (유럽중앙은행 ECB 기준환율)",
         "source_url": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=KRW",
         "source_time": "2026-12-04T13:10:00.000Z",
-        "fetched_at": "2026-12-07T07:45:32.003Z",
+        "fetched_at": "2026-12-07T07:55:13.611Z",
         "record_timezone": "Asia/Seoul",
         "record_date": "2026-12-07"
       }
@@ -29,7 +29,7 @@
     "source_name": "Frankfurter (유럽중앙은행 ECB 기준환율)",
     "source_url": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=KRW",
     "source_time": "2026-12-04T13:10:00.000Z",
-    "fetched_at": "2026-12-07T07:45:32.003Z",
+    "fetched_at": "2026-12-07T07:55:13.611Z",
     "record_timezone": "Asia/Seoul",
     "record_date": "2026-12-07"
   },
@@ -47,11 +47,11 @@
   },
   "last_run": {
     "fixture_id": null,
-    "virtual_now": "2026-12-07T07:45:32.003Z",
+    "virtual_now": "2026-12-07T07:55:13.611Z",
     "outcome": "success",
     "error_code": "none",
     "retry_after_seconds": null,
     "detail": null
   },
-  "sequence": 1
+  "sequence": 2
 }
