@@ -1,0 +1,6 @@
+{
+  "request_url": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=KRW",
+  "fetched_at": "2026-12-07T07:45:32.003Z",
+  "http_status": 200,
+  "body_text": "{\"amount\":1.0,\"base\":\"USD\",\"date\":\"2026-12-04\",\"rates\":{\"KRW\":1319.85}}"
+}

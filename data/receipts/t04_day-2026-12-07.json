@@ -1,0 +1,12 @@
+{
+  "canonical_kind": "t04_day",
+  "server_created_at": "2026-12-07T07:45:32.003Z",
+  "record_date": "2026-12-07",
+  "record_timezone": "Asia/Seoul",
+  "payload": {
+    "source_url": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=KRW",
+    "source_observed_at": "2026-12-04T13:10:00.000Z",
+    "normalized_value": 1319.85,
+    "unit": "KRW/USD"
+  }
+}
