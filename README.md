@@ -14,13 +14,22 @@
 |---|---|
 | `core.js` | 정규화·일별 저장(upsert)·오류 분류·전일 대비 계산. 실제 조회와 합성 재생이 **같은 함수**를 씀 |
 | `scripts/fetch-live.mjs` | GitHub Actions 서버에서 실제 원천 조회 → `data/` 저장 |
-| `.github/workflows/fetch-live.yml` | 매일 09:23 KST 자동 실행 (`trigger/` 변경 시 즉시 실행) |
+| `.github/workflows/fetch-live.yml` | 실제 조회 실행 (`trigger/` 변경 시). 2일 기록 확보 후 매일 예약 실행은 끔 |
 | `data/state.json` | 일별 기록과 현재 상태 (`fresh/none` 또는 `stale/오류코드`) |
 | `data/raw/날짜.json` | 그 날짜 원/달러 원본 응답 |
 | `data/extras.json`, `data/raw/extras/` | 참고 통화 상태·일별 기록과 원본 응답 |
 | `data/receipts/t04_day-날짜.json` | 그 날짜의 `t04_day` 영수증 (서버 기록 시각 + 출처 URL·원천 관측 시각·값·단위) |
 | `fixtures/` | 과제 공개 합성 fixture 9개 (패키지 해시 확인 완료) |
 | `tests/run-tests.mjs` | fixture 재생 기대값 + 합성 시계로 실제 조회 경로 검사 |
+
+## 보존된 실제 기록 (원/달러)
+
+| 기록 날짜 (KST) | 값 | 단위 | 원천 관측 시각 | 서버 조회 시각 |
+|---|---|---|---|---|
+| 2026-12-07 | 1319.85 | KRW/USD | 2026-12-04T13:10:00.000Z | 2026-12-07T07:55:13.611Z |
+| 2026-12-08 | 1312.32 | KRW/USD | 2026-12-07T13:10:00.000Z | 2026-12-07T23:38:15.066Z |
+
+어제 대비: 1312.32 − 1319.85 = **−7.53 KRW/USD** (감소)
 
 ## 저장 규칙
 

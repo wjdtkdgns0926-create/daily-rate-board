@@ -1,9 +1,8 @@
 name: 실제 환율 조회
 
+# 서로 다른 KST 날짜 2건(2026-12-07, 2026-12-08)을 모두 보존했으므로 매일 예약 조회는 끔.
+# 제출 기록이 바뀌지 않도록, 이제는 수동 실행(workflow_dispatch)이나 trigger/ 변경 때만 실행된다.
 on:
-  schedule:
-    # 매일 09:23 KST (00:23 UTC). ECB 전 영업일 기준율이 게시된 뒤 조회한다.
-    - cron: '23 0 * * *'
   workflow_dispatch:
   push:
     branches: [main]
