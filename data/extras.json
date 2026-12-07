@@ -22,40 +22,62 @@
             "record_timezone": "Asia/Seoul",
             "record_date": "2026-12-07"
           }
+        },
+        {
+          "record_id": "jpy-krw-2026-12-08",
+          "signal_id": "jpy-krw",
+          "record_date": "2026-12-08",
+          "normalized_value": 8.1799,
+          "unit": "KRW/JPY",
+          "first_fetched_at": "2026-12-07T23:38:15.085Z",
+          "last_fetched_at": "2026-12-07T23:38:15.085Z",
+          "reading": {
+            "signal_id": "jpy-krw",
+            "normalized_value": 8.1799,
+            "unit": "KRW/JPY",
+            "source_name": "Frankfurter (유럽중앙은행 ECB 기준환율)",
+            "source_url": "https://api.frankfurter.dev/v1/latest?base=JPY&symbols=KRW",
+            "source_time": "2026-12-07T13:10:00.000Z",
+            "fetched_at": "2026-12-07T23:38:15.085Z",
+            "record_timezone": "Asia/Seoul",
+            "record_date": "2026-12-08"
+          }
         }
       ],
       "current_reading": {
         "signal_id": "jpy-krw",
-        "normalized_value": 8.1953,
+        "normalized_value": 8.1799,
         "unit": "KRW/JPY",
         "source_name": "Frankfurter (유럽중앙은행 ECB 기준환율)",
         "source_url": "https://api.frankfurter.dev/v1/latest?base=JPY&symbols=KRW",
-        "source_time": "2026-12-04T13:10:00.000Z",
-        "fetched_at": "2026-12-07T07:55:13.983Z",
+        "source_time": "2026-12-07T13:10:00.000Z",
+        "fetched_at": "2026-12-07T23:38:15.085Z",
         "record_timezone": "Asia/Seoul",
-        "record_date": "2026-12-07"
+        "record_date": "2026-12-08"
       },
       "status": {
         "freshness": "fresh",
         "error_code": "none"
       },
-      "last_delta": null,
+      "last_delta": 0.0154,
       "last_comparison": {
-        "state": "insufficient",
-        "direction": null,
-        "magnitude": null,
-        "unit": null,
-        "signed": null
+        "state": "comparable",
+        "direction": "decrease",
+        "magnitude": 0.0154,
+        "signed": -0.0154,
+        "unit": "KRW/JPY",
+        "previous_record_date": "2026-12-07",
+        "previous_value": 8.1953
       },
       "last_run": {
         "fixture_id": null,
-        "virtual_now": "2026-12-07T07:55:13.983Z",
+        "virtual_now": "2026-12-07T23:38:15.085Z",
         "outcome": "success",
         "error_code": "none",
         "retry_after_seconds": null,
         "detail": null
       },
-      "sequence": 1
+      "sequence": 2
     },
     "cny-krw": {
       "schema_version": "aleph-t04-evaluation-state-v1",
@@ -79,40 +101,62 @@
             "record_timezone": "Asia/Seoul",
             "record_date": "2026-12-07"
           }
+        },
+        {
+          "record_id": "cny-krw-2026-12-08",
+          "signal_id": "cny-krw",
+          "record_date": "2026-12-08",
+          "normalized_value": 196.88,
+          "unit": "KRW/CNY",
+          "first_fetched_at": "2026-12-07T23:38:15.101Z",
+          "last_fetched_at": "2026-12-07T23:38:15.101Z",
+          "reading": {
+            "signal_id": "cny-krw",
+            "normalized_value": 196.88,
+            "unit": "KRW/CNY",
+            "source_name": "Frankfurter (유럽중앙은행 ECB 기준환율)",
+            "source_url": "https://api.frankfurter.dev/v1/latest?base=CNY&symbols=KRW",
+            "source_time": "2026-12-07T13:10:00.000Z",
+            "fetched_at": "2026-12-07T23:38:15.101Z",
+            "record_timezone": "Asia/Seoul",
+            "record_date": "2026-12-08"
+          }
         }
       ],
       "current_reading": {
         "signal_id": "cny-krw",
-        "normalized_value": 197.86,
+        "normalized_value": 196.88,
         "unit": "KRW/CNY",
         "source_name": "Frankfurter (유럽중앙은행 ECB 기준환율)",
         "source_url": "https://api.frankfurter.dev/v1/latest?base=CNY&symbols=KRW",
-        "source_time": "2026-12-04T13:10:00.000Z",
-        "fetched_at": "2026-12-07T07:55:14.399Z",
+        "source_time": "2026-12-07T13:10:00.000Z",
+        "fetched_at": "2026-12-07T23:38:15.101Z",
         "record_timezone": "Asia/Seoul",
-        "record_date": "2026-12-07"
+        "record_date": "2026-12-08"
       },
       "status": {
         "freshness": "fresh",
         "error_code": "none"
       },
-      "last_delta": null,
+      "last_delta": 0.98,
       "last_comparison": {
-        "state": "insufficient",
-        "direction": null,
-        "magnitude": null,
-        "unit": null,
-        "signed": null
+        "state": "comparable",
+        "direction": "decrease",
+        "magnitude": 0.98,
+        "signed": -0.98,
+        "unit": "KRW/CNY",
+        "previous_record_date": "2026-12-07",
+        "previous_value": 197.86
       },
       "last_run": {
         "fixture_id": null,
-        "virtual_now": "2026-12-07T07:55:14.399Z",
+        "virtual_now": "2026-12-07T23:38:15.101Z",
         "outcome": "success",
         "error_code": "none",
         "retry_after_seconds": null,
         "detail": null
       },
-      "sequence": 1
+      "sequence": 2
     },
     "eur-krw": {
       "schema_version": "aleph-t04-evaluation-state-v1",
@@ -136,40 +180,62 @@
             "record_timezone": "Asia/Seoul",
             "record_date": "2026-12-07"
           }
+        },
+        {
+          "record_id": "eur-krw-2026-12-08",
+          "signal_id": "eur-krw",
+          "record_date": "2026-12-08",
+          "normalized_value": 1425.84,
+          "unit": "KRW/EUR",
+          "first_fetched_at": "2026-12-07T23:38:15.118Z",
+          "last_fetched_at": "2026-12-07T23:38:15.118Z",
+          "reading": {
+            "signal_id": "eur-krw",
+            "normalized_value": 1425.84,
+            "unit": "KRW/EUR",
+            "source_name": "Frankfurter (유럽중앙은행 ECB 기준환율)",
+            "source_url": "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=KRW",
+            "source_time": "2026-12-07T13:10:00.000Z",
+            "fetched_at": "2026-12-07T23:38:15.118Z",
+            "record_timezone": "Asia/Seoul",
+            "record_date": "2026-12-08"
+          }
         }
       ],
       "current_reading": {
         "signal_id": "eur-krw",
-        "normalized_value": 1425.57,
+        "normalized_value": 1425.84,
         "unit": "KRW/EUR",
         "source_name": "Frankfurter (유럽중앙은행 ECB 기준환율)",
         "source_url": "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=KRW",
-        "source_time": "2026-12-04T13:10:00.000Z",
-        "fetched_at": "2026-12-07T07:55:14.779Z",
+        "source_time": "2026-12-07T13:10:00.000Z",
+        "fetched_at": "2026-12-07T23:38:15.118Z",
         "record_timezone": "Asia/Seoul",
-        "record_date": "2026-12-07"
+        "record_date": "2026-12-08"
       },
       "status": {
         "freshness": "fresh",
         "error_code": "none"
       },
-      "last_delta": null,
+      "last_delta": 0.27,
       "last_comparison": {
-        "state": "insufficient",
-        "direction": null,
-        "magnitude": null,
-        "unit": null,
-        "signed": null
+        "state": "comparable",
+        "direction": "increase",
+        "magnitude": 0.27,
+        "signed": 0.27,
+        "unit": "KRW/EUR",
+        "previous_record_date": "2026-12-07",
+        "previous_value": 1425.57
       },
       "last_run": {
         "fixture_id": null,
-        "virtual_now": "2026-12-07T07:55:14.779Z",
+        "virtual_now": "2026-12-07T23:38:15.118Z",
         "outcome": "success",
         "error_code": "none",
         "retry_after_seconds": null,
         "detail": null
       },
-      "sequence": 1
+      "sequence": 2
     }
   }
 }

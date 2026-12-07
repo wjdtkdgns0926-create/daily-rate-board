@@ -20,38 +20,60 @@
         "record_timezone": "Asia/Seoul",
         "record_date": "2026-12-07"
       }
+    },
+    {
+      "record_id": "usd-krw-2026-12-08",
+      "signal_id": "usd-krw",
+      "record_date": "2026-12-08",
+      "normalized_value": 1312.32,
+      "unit": "KRW/USD",
+      "first_fetched_at": "2026-12-07T23:38:15.066Z",
+      "last_fetched_at": "2026-12-07T23:38:15.066Z",
+      "reading": {
+        "signal_id": "usd-krw",
+        "normalized_value": 1312.32,
+        "unit": "KRW/USD",
+        "source_name": "Frankfurter (유럽중앙은행 ECB 기준환율)",
+        "source_url": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=KRW",
+        "source_time": "2026-12-07T13:10:00.000Z",
+        "fetched_at": "2026-12-07T23:38:15.066Z",
+        "record_timezone": "Asia/Seoul",
+        "record_date": "2026-12-08"
+      }
     }
   ],
   "current_reading": {
     "signal_id": "usd-krw",
-    "normalized_value": 1319.85,
+    "normalized_value": 1312.32,
     "unit": "KRW/USD",
     "source_name": "Frankfurter (유럽중앙은행 ECB 기준환율)",
     "source_url": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=KRW",
-    "source_time": "2026-12-04T13:10:00.000Z",
-    "fetched_at": "2026-12-07T07:55:13.611Z",
+    "source_time": "2026-12-07T13:10:00.000Z",
+    "fetched_at": "2026-12-07T23:38:15.066Z",
     "record_timezone": "Asia/Seoul",
-    "record_date": "2026-12-07"
+    "record_date": "2026-12-08"
   },
   "status": {
     "freshness": "fresh",
     "error_code": "none"
   },
-  "last_delta": null,
+  "last_delta": 7.53,
   "last_comparison": {
-    "state": "insufficient",
-    "direction": null,
-    "magnitude": null,
-    "unit": null,
-    "signed": null
+    "state": "comparable",
+    "direction": "decrease",
+    "magnitude": 7.53,
+    "signed": -7.53,
+    "unit": "KRW/USD",
+    "previous_record_date": "2026-12-07",
+    "previous_value": 1319.85
   },
   "last_run": {
     "fixture_id": null,
-    "virtual_now": "2026-12-07T07:55:13.611Z",
+    "virtual_now": "2026-12-07T23:38:15.066Z",
     "outcome": "success",
     "error_code": "none",
     "retry_after_seconds": null,
     "detail": null
   },
-  "sequence": 2
+  "sequence": 3
 }
