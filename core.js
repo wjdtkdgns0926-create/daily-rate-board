@@ -23,8 +23,26 @@ export const LIVE_SOURCE = Object.freeze({
   unit: 'KRW/USD',
   source_name: 'Frankfurter (유럽중앙은행 ECB 기준환율)',
   source_url: 'https://api.frankfurter.dev/v1/latest?base=USD&symbols=KRW',
+  base: 'USD',
   deadline_ms: 10000
 });
+
+// 참고 통화: 주 지표(USD/KRW)와 같은 저장·실패 규칙을 쓰지만 제출용 영수증에는 넣지 않는다.
+const extra = (code, name) => Object.freeze({
+  code,
+  name_ko: name,
+  base: code,
+  signal_id: `${code.toLowerCase()}-krw`,
+  unit: `KRW/${code}`,
+  source_name: LIVE_SOURCE.source_name,
+  source_url: `https://api.frankfurter.dev/v1/latest?base=${code}&symbols=KRW`,
+  deadline_ms: LIVE_SOURCE.deadline_ms
+});
+export const EXTRA_SOURCES = Object.freeze([
+  extra('JPY', '일본 엔'),
+  extra('CNY', '중국 위안'),
+  extra('EUR', '유로')
+]);
 
 export function clone(value) {
   return JSON.parse(JSON.stringify(value));
@@ -234,17 +252,17 @@ export function ecbObservedAt(dateString) {
 }
 
 // Frankfurter 원본 응답을 정규화한다. 형식이 다르면 SchemaError.
-export function normalizeFrankfurter(raw, fetchedAt) {
+export function normalizeFrankfurter(raw, fetchedAt, source = LIVE_SOURCE) {
   if (!raw || typeof raw !== 'object') throw new SchemaError('response is not an object');
-  if (raw.base !== 'USD') throw new SchemaError('base is not USD');
+  if (raw.base !== source.base) throw new SchemaError(`base is not ${source.base}`);
   const value = raw.rates && raw.rates.KRW;
   if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) throw new SchemaError('rates.KRW is not a positive number');
   const reading = {
-    signal_id: LIVE_SOURCE.signal_id,
+    signal_id: source.signal_id,
     normalized_value: value,
-    unit: LIVE_SOURCE.unit,
-    source_name: LIVE_SOURCE.source_name,
-    source_url: LIVE_SOURCE.source_url,
+    unit: source.unit,
+    source_name: source.source_name,
+    source_url: source.source_url,
     source_time: ecbObservedAt(raw.date),
     fetched_at: fetchedAt,
     record_timezone: TIMEZONE,

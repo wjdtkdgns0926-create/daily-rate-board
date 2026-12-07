@@ -84,6 +84,15 @@ button:hover { filter: brightness(1.08); }
 button:focus-visible, select:focus-visible { outline: 3px solid #9cc9c4; outline-offset: 2px; }
 button.retry { background: var(--stale); border-color: var(--stale); margin-top: 10px; }
 
+.extra-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.extra-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.extra-card h3 { margin: 0 0 8px; font-size: 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.extra-card .value { font-size: 30px; }
+.extra-card dl { margin: 10px 0 0; font-size: 13px; }
+.extra-card dt { color: var(--muted); margin-top: 6px; }
+.extra-card dd { margin: 0; }
+.extra-card .delta, .extra-card .alert { margin-top: 12px; padding: 10px 12px; font-size: 14px; }
+.extra-card .delta strong { font-size: 16px; }
 .replay { background: #eef1ec; border: 1px dashed #b9c2bb; border-radius: 14px; padding: 22px; }
 .tag { font-size: 13px; font-weight: 600; background: #fff3c4; color: #6b5200; padding: 2px 8px; border-radius: 6px; vertical-align: middle; }
 .controls { display: grid; gap: 10px; margin: 14px 0 16px; }

@@ -77,7 +77,14 @@ function fakeResponse(status, body, headers = {}) {
     text: async () => (typeof body === 'string' ? body : JSON.stringify(body))
   };
 }
-const okBody = (rate, date) => ({ amount: 1.0, base: 'USD', date, rates: { KRW: rate } });
+const okBody = (rate, date, base = 'USD') => ({ amount: 1.0, base, date, rates: { KRW: rate } });
+const EXTRA_RATES = { JPY: 8.4721, CNY: 185.32, EUR: 1530.1 };
+// URL 의 base 를 보고 통화별 응답을 돌려주는 가짜 원천
+const byUrl = (usdRate, date, bump = 0) => async (url) => {
+  const base = new URL(url).searchParams.get('base');
+  const rate = base === 'USD' ? usdRate : Number((EXTRA_RATES[base] + bump).toFixed(4));
+  return fakeResponse(200, okBody(rate, date, base));
+};
 
 async function withTempDir(fn) {
   const dir = await mkdtemp(path.join(os.tmpdir(), 't04-'));
@@ -91,17 +98,29 @@ async function withTempDir(fn) {
 await withTempDir(async (dir) => {
   const clock = (iso) => () => new Date(iso);
   // 같은 KST 날짜(12/7)에 3번 성공 → 행 1개
-  await runLive({ dataDir: dir, now: clock('2026-12-07T07:00:00Z'), fetchImpl: async () => fakeResponse(200, okBody(1468.2, '2026-12-04')) });
-  await runLive({ dataDir: dir, now: clock('2026-12-07T10:00:00Z'), fetchImpl: async () => fakeResponse(200, okBody(1468.3, '2026-12-04')) });
-  let r = await runLive({ dataDir: dir, now: clock('2026-12-07T14:59:00Z'), fetchImpl: async () => fakeResponse(200, okBody(1468.2, '2026-12-04')) });
+  await runLive({ dataDir: dir, now: clock('2026-12-07T07:00:00Z'), fetchImpl: byUrl(1468.2, '2026-12-04') });
+  await runLive({ dataDir: dir, now: clock('2026-12-07T10:00:00Z'), fetchImpl: byUrl(1468.3, '2026-12-04') });
+  let r = await runLive({ dataDir: dir, now: clock('2026-12-07T14:59:00Z'), fetchImpl: byUrl(1468.2, '2026-12-04') });
   check('mock same day 3x → 1 row', r.state.daily_readings.length === 1);
   check('mock same day keeps first_fetched_at', r.state.daily_readings[0].first_fetched_at === '2026-12-07T07:00:00.000Z');
 
   // KST 자정 직후(UTC 15:00 = KST 다음날 00:00) → 새 행
-  r = await runLive({ dataDir: dir, now: clock('2026-12-07T15:00:00Z'), fetchImpl: async () => fakeResponse(200, okBody(1471.43, '2026-12-07')) });
+  r = await runLive({ dataDir: dir, now: clock('2026-12-07T15:00:00Z'), fetchImpl: byUrl(1471.43, '2026-12-07', 0.01) });
   check('mock next KST day → 2 rows', r.state.daily_readings.length === 2);
   check('mock next day record_date', r.state.daily_readings[1].record_date === '2026-12-08');
   check('mock delta', r.state.last_comparison.signed === 3.23);
+  for (const code of ['jpy', 'cny', 'eur']) {
+    const es = r.extrasState.signals[`${code}-krw`];
+    check(`extra ${code} 2 rows`, es.daily_readings.length === 2, String(es.daily_readings.length));
+    check(`extra ${code} fresh`, es.status.freshness === 'fresh');
+    check(`extra ${code} delta`, es.last_comparison.signed === 0.01, String(es.last_comparison.signed));
+  }
+  check('extra unit', r.extrasState.signals['jpy-krw'].current_reading.unit === 'KRW/JPY');
+
+  // 주 지표만 실패해도 참고 통화는 독립적으로 갱신, 주 지표 값은 보존
+  r = await runLive({ dataDir: dir, now: clock('2026-12-08T00:30:00Z'), fetchImpl: async (url) =>
+    new URL(url).searchParams.get('base') === 'USD' ? fakeResponse(429, {}, { 'retry-after': '60' }) : byUrl(0, '2026-12-07', 0.01)(url) });
+  check('main fail isolated', r.state.status.error_code === 'rate_limit' && r.extrasState.signals['eur-krw'].status.freshness === 'fresh');
 
   // 실패 5종: 행·값 보존 + stale
   const before = JSON.stringify(r.state.daily_readings);
@@ -122,7 +141,7 @@ await withTempDir(async (dir) => {
   }
 
   // 3번째 날짜는 만들지 않음 (정확히 2건 보존)
-  r = await runLive({ dataDir: dir, now: clock('2026-12-09T01:00:00Z'), fetchImpl: async () => fakeResponse(200, okBody(1475, '2026-12-08')) });
+  r = await runLive({ dataDir: dir, now: clock('2026-12-09T01:00:00Z'), fetchImpl: byUrl(1475, '2026-12-08') });
   check('mock third day skipped', r.outcome === 'skipped' && r.state.daily_readings.length === 2);
 
   // 영수증 = 저장값

@@ -1,6 +1,9 @@
-# 원/달러 환율 일별 모니터 (ALEPH 과제 4)
+# 원화 환율 일별 모니터 (ALEPH 과제 4)
 
-유럽중앙은행(ECB) 기준환율로 계산한 **1달러당 원화(KRW/USD)** 값을 하루 한 번 조회해 저장하고, 전날 기록과 비교하는 공개 정보판입니다. 원천이 응답하지 않으면 마지막 정상값을 지우지 않고 **오래된 값(stale)** 으로 표시합니다.
+- **주 지표(제출용 추적 값)**: 원/달러 `KRW/USD` — 일별 기록·`t04_day` 영수증·전일 대비 채점 대상
+- **참고 통화**: 원/엔 `KRW/JPY`, 원/위안 `KRW/CNY`, 원/유로 `KRW/EUR` — 같은 원천·같은 저장·실패 규칙, `data/extras.json`에 따로 저장하고 영수증은 만들지 않음
+
+유럽중앙은행(ECB) 기준환율로 계산한 **원화 환율**을 하루 한 번 조회해 저장하고, 전날 기록과 비교하는 공개 정보판입니다. 원천이 응답하지 않으면 마지막 정상값을 지우지 않고 **오래된 값(stale)** 으로 표시합니다.
 
 - 결과물: https://wjdtkdgns0926-create.github.io/daily-rate-board/
 - 원천: [Frankfurter](https://frankfurter.dev) `https://api.frankfurter.dev/v1/latest?base=USD&symbols=KRW` (비밀키·계정 불필요)
@@ -13,7 +16,8 @@
 | `scripts/fetch-live.mjs` | GitHub Actions 서버에서 실제 원천 조회 → `data/` 저장 |
 | `.github/workflows/fetch-live.yml` | 매일 09:23 KST 자동 실행 (`trigger/` 변경 시 즉시 실행) |
 | `data/state.json` | 일별 기록과 현재 상태 (`fresh/none` 또는 `stale/오류코드`) |
-| `data/raw/날짜.json` | 그 날짜 원천의 원본 응답 |
+| `data/raw/날짜.json` | 그 날짜 원/달러 원본 응답 |
+| `data/extras.json`, `data/raw/extras/` | 참고 통화 상태·일별 기록과 원본 응답 |
 | `data/receipts/t04_day-날짜.json` | 그 날짜의 `t04_day` 영수증 (서버 기록 시각 + 출처 URL·원천 관측 시각·값·단위) |
 | `fixtures/` | 과제 공개 합성 fixture 9개 (패키지 해시 확인 완료) |
 | `tests/run-tests.mjs` | fixture 재생 기대값 + 합성 시계로 실제 조회 경로 검사 |

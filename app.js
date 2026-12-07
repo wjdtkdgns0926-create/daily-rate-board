@@ -1,4 +1,4 @@
-import { ERROR_TEXT, TIMEZONE, emptyState, runFixture } from './core.js';
+import { ERROR_TEXT, EXTRA_SOURCES, TIMEZONE, emptyState, runFixture } from './core.js';
 
 const FIXTURE_FILES = [
   'normal-d1-a.json', 'normal-d1-b.json', 'normal-d2.json',
@@ -181,6 +181,53 @@ async function loadLive() {
     <tbody>${parts.join('')}</tbody></table></div>`;
 }
 
+// ---------------- 참고 통화 ----------------
+function extraCard(source, state) {
+  const r = state && state.current_reading;
+  const stale = state && state.status && state.status.freshness === 'stale';
+  if (!r) {
+    return `<article class="extra-card"><h3>${esc(source.name_ko)} <span class="mono muted">${esc(source.code)}</span></h3>
+      ${statusBadge(state && state.status)}<p class="muted">아직 정상 기록이 없습니다.</p></article>`;
+  }
+  const per100 = source.code === 'JPY'
+    ? `<div class="muted small">100엔당 약 ${esc((r.normalized_value * 100).toFixed(2))}원</div>` : '';
+  const c = state.last_comparison;
+  let delta;
+  if (c && c.state === 'comparable') {
+    const cls = c.direction === 'increase' ? 'up' : c.direction === 'decrease' ? 'down' : '';
+    const arrow = c.direction === 'increase' ? '▲' : c.direction === 'decrease' ? '▼' : '■';
+    delta = `<div class="delta">어제 대비 <strong class="${cls}">${arrow} ${esc(signedText(c.signed))}</strong> ${esc(c.unit)}
+      <div class="muted small">${esc(c.previous_value)} (${esc(c.previous_record_date)}) → ${esc(r.normalized_value)} (${esc(r.record_date)})</div></div>`;
+  } else {
+    delta = '<div class="delta muted">어제 대비: 다음 날짜 조회 후 계산</div>';
+  }
+  const err = stale
+    ? `<div class="alert"><h4>${esc(ERROR_TEXT[state.status.error_code].title)}</h4><p>${esc(ERROR_TEXT[state.status.error_code].next)}</p></div>` : '';
+  return `<article class="extra-card">
+    <h3>${esc(source.name_ko)} <span class="mono muted">${esc(source.code)}</span></h3>
+    ${statusBadge(state.status)}
+    <div class="value-row" style="margin-top:8px"><span class="value ${stale ? 'is-stale' : ''}">${esc(r.normalized_value)}</span><span class="unit">${esc(r.unit)}</span></div>
+    ${per100}
+    <dl>
+      <dt>단위</dt><dd>${esc(r.unit)} (1${esc(source.code === 'JPY' ? '엔' : source.code === 'CNY' ? '위안' : '유로')}당 원)</dd>
+      <dt>출처</dt><dd><a class="mono" href="${esc(r.source_url)}" rel="noopener">${esc(r.source_url)}</a></dd>
+      <dt>출처 시각</dt><dd>${esc(kstText(r.source_time))}</dd>
+      <dt>조회 시각</dt><dd>${esc(kstText(r.fetched_at))}</dd>
+      <dt>기록 날짜 · 기준 시간대</dt><dd>${esc(r.record_date)} · ${esc(r.record_timezone)} · 저장 ${state.daily_readings.length}건</dd>
+    </dl>
+    ${err}${delta}
+  </article>`;
+}
+
+async function loadExtras() {
+  const el = document.getElementById('extra-board');
+  let extras = { signals: {} };
+  try {
+    extras = await getJson(`data/extras.json?t=${Date.now()}`);
+  } catch { /* 아직 없음 */ }
+  el.innerHTML = EXTRA_SOURCES.map((src) => extraCard(src, extras.signals[src.signal_id])).join('');
+}
+
 // ---------------- 합성 재생 ----------------
 const fixtures = {};
 const fixtureOrder = [];
@@ -241,8 +288,9 @@ async function initReplay() {
   reset();
 }
 
-document.getElementById('live-reload').addEventListener('click', loadLive);
+document.getElementById('live-reload').addEventListener('click', () => { loadLive(); loadExtras(); });
 loadLive();
+loadExtras();
 initReplay().catch((err) => {
   document.getElementById('replay-board').innerHTML = `<p class="ng">fixture를 불러오지 못했습니다: ${esc(err.message)}</p>`;
 });
