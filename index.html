@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>원/달러 환율 일별 모니터</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow">ALEPH 과제 4 · 오늘의 진짜 정보판</p>
+      <h1>원/달러 환율 일별 모니터</h1>
+      <p class="lede">유럽중앙은행(ECB) 기준환율로 계산한 1달러당 원화 값을 매일 한 번 조회해 저장하고, 전날 기록과 비교합니다. 원천이 응답하지 않을 때는 마지막 정상값을 지우지 않고 오래된 값으로 표시합니다.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="live-title">
+      <div class="section-head">
+        <h2 id="live-title">실제 조회</h2>
+        <button type="button" class="ghost" id="live-reload">저장된 기록 다시 불러오기</button>
+      </div>
+      <div id="live-board" class="board" aria-live="polite">
+        <p class="muted">기록을 불러오는 중입니다…</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="rows-title">
+      <h2 id="rows-title">일별 기록 <span class="muted small">(기준 시간대 Asia/Seoul, 날짜당 1건)</span></h2>
+      <div id="live-rows"></div>
+    </section>
+
+    <section aria-labelledby="match-title">
+      <h2 id="match-title">원본 응답 · 저장값 · 화면값 대조</h2>
+      <div id="live-match"></div>
+    </section>
+
+    <section aria-labelledby="replay-title" class="replay">
+      <div class="section-head">
+        <h2 id="replay-title">합성 재생 <span class="tag">시험용 합성 데이터</span></h2>
+      </div>
+      <p class="muted">과제 공개 fixture(가상 날짜 2026-08-24·25)를 그대로 재생합니다. 실제 조회 기록과 완전히 분리되어 있고, 새로고침하면 사라집니다.</p>
+
+      <div class="controls">
+        <div class="control-group">
+          <span class="control-label">한 번에 재생</span>
+          <button type="button" data-scenario="success">정상·일별 저장</button>
+          <button type="button" data-scenario="T04-TIMEOUT">응답 지연</button>
+          <button type="button" data-scenario="T04-AUTH-401">원천 401 거절</button>
+          <button type="button" data-scenario="T04-RATE-429">호출 제한</button>
+          <button type="button" data-scenario="T04-OFFLINE">오프라인</button>
+          <button type="button" data-scenario="T04-SCHEMA-BREAK">응답 형식 변경</button>
+          <button type="button" data-scenario="recovery">오류 뒤 회복</button>
+        </div>
+        <div class="control-group">
+          <span class="control-label">한 단계씩</span>
+          <button type="button" class="ghost" id="replay-reset">초기화(reset)</button>
+          <select id="fixture-select" aria-label="재생할 fixture"></select>
+          <button type="button" id="fixture-run">이 fixture 재생</button>
+        </div>
+      </div>
+
+      <div id="replay-board" class="board" aria-live="polite"></div>
+      <div id="replay-rows"></div>
+      <h3>재생 기록</h3>
+      <ol id="replay-log" class="log"></ol>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>환율 데이터: <a href="https://frankfurter.dev" rel="noopener">Frankfurter</a> (원자료 유럽중앙은행 기준환율). 비밀키 없이 공개 API를 사용하며, 조회는 GitHub Actions 서버에서 하루 한 번 실행됩니다.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
